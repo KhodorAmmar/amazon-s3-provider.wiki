@@ -22,6 +22,33 @@ For debug (and other) purposes, you may also interact with your Amazon S3 with e
 
 ***
 
+# Getting and Setting Properties (HTTP Headers)
+The methods GetProperties and SetProperties are used to set and retrieve information blob item's headers  respectively.
+By default (see AmazonBlobStorageProvider.cs) SetProperties is used for storing headers regarding cache-control and content-type. This happens when the object is uploaded to Amazon's S3.
+GetProperties can retrieve the information in those headers at any time. Here is an example how it may be invoked:
+```c#
+IBlobProperties GetBlobPropertiesForDocument(string blobPrviderName, string documentTitle)
+{
+	BlobStorageManager mgr = BlobStorageManager.GetManager(blobPrviderName);
+	IBlobProperties props = null;
+	if (mgr.Provider is AmazonBlobStorageProvider)
+	{
+		LibrariesManager libMan = LibrariesManager.GetManager();
+		var doc = libMan.GetDocuments().FirstOrDefault(d => d.Title == documentTitle);
+		if (doc != null)
+		{
+			AmazonBlobStorageProvider amznProv = mgr.Provider as AmazonBlobStorageProvider;
+			props = amznProv.GetProperties(new BlobContentLocation(doc));
+		}
+	}
+	return props;
+}
+```
+
+
+***
+
+
 # Using the Sitefinity Amazon S3 Blob Storage Provider in your Sitefinity project
 
 **Build the assembly**:
