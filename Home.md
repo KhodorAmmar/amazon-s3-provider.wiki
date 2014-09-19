@@ -52,38 +52,39 @@ IBlobProperties GetBlobPropertiesForDocument(string blobPrviderName, string docu
 # Using the Sitefinity Amazon S3 Blob Storage Provider in your Sitefinity project
 
 **Build the assembly**:
+
 1. Build the Telerik.Sitefinity.Amazon project.
-2. Add the built binary Telerik.Sitefinity.Amazon.dll as a reference to your SitefinityWebApp project.
+1. Add the built binary Telerik.Sitefinity.Amazon.dll as a reference to your SitefinityWebApp project.
+2. Make sure both Telerik.Sitefinity.Amazon.dll and AWSSDK.dll are copied to the bin folder of your Sitefinity web application.
 
 ## Register the provider in Sitefinity's configuration:
 
-![AmazonS3BlobProvider configured](http://img12.imageshack.us/img12/7019/settings1h.png)
-
-1. On Sitefinity's Backend's main menu go to the advanced Settings: Administration > Settings, and click [Advanced].
-2. On the tree navigate to Libraries > Blob storage providers and click [Create new].
+1. On Sitefinity's Backend's main menu go to the advanced Settings: *Administration » Settings*, and click *Advanced*.
+2. On the tree navigate to *Libraries » Blob storage providers* and click *Create new*.
 3. Fill in the Name and Title for your provider.
 In the ProviderType field, enter the assembly qualified name of your provider's class.
-Click Save changes.
-4. On the tree navigate to your newly created provider  Parameters and click Create new.
-In the Key field enter "accessKeyId", in the Value field enter your Amazon S3 Access Key.
-Click [Save changes].
-5. On the tree navigate again to your newly created provider  Parameters and again click Create new.
-In the Key field enter "secretKey", in the Value field enter your Amazon S3 Secret Key.
-Click [Save changes].
-6. On the tree navigate again to your newly created provider  Parameters and again click Create new.
-In the Key field enter "bucketName", in the Value field enter the name of the Amazon S3 bucket which you wish to associate with this provider.
-Click [Save changes].
+Click *Save changes*.
+4. On the tree, navigate to your newly created provider » *Parameters* and click *Create new*.
+In the *Key* field enter **accessKeyId**, in the *Value* field enter your Amazon S3 Access Key.
+Click *Save changes*.
+5. On the tree navigate again to your newly created provider » *Parameters* and again click *Create new*.
+In the *Key* field enter **secretKey**, in the *Value* field enter your Amazon S3 Secret Key.
+Click *Save changes*.
+6. On the tree navigate again to your newly created provider » *Parameters* and again click *Create new*.
+In the *Key* field enter **bucketName**, in the *Value* field enter the name of the Amazon S3 bucket which you wish to associate with this provider.
+Click *Save changes*.
+
+![AmazonS3BlobProvider configured](https://raw.githubusercontent.com/Sitefinity/amazon-s3-provider/master/Screenshots/01%20Create%20the%20provider.png)
 
 ## Associate a library with Amazon S3 Blob storage:
-1. On Sitefinity's Backend's main menu go to one of the library modules: Content > Images / Videos / Documents & Files.
-2. Click [Manage libraries].
-3. On the Libraries grid, choose the library you wish to associate a library with Amazon S3 Blob storage. Expand the [Actions] menu and select [Move to another storage].
+1. On Sitefinity's Backend's main menu go to one of the library modules: *Content » Images / Videos / Documents & Files*.
+2. Click *Manage libraries*.
+3. On the *Libraries* grid, choose the library you wish to associate a library with Amazon S3 Blob storage. Expand the *Actions* menu and select *Move to another storage*.
 
-![Move a library to another storage](http://img99.imageshack.us/img99/9097/movetoanother.png)
+![Move a library to another storage](https://raw.githubusercontent.com/Sitefinity/amazon-s3-provider/master/Screenshots/02%20Associate%20Lib.png)
 
-In the drop-down list, on the dialog which pops up, select your Amazon S3 Blob Provider and click Move library.
-
-![Select AmazonS3BlobProvider for the library's blob storage](http://img823.imageshack.us/img823/3926/movetoanother2.png)
+In the drop-down list, on the dialog which pops up, select your Amazon S3 Blob Provider and click *Move library*.   
+![Select AmazonS3BlobProvider for the library's blob storage](https://raw.githubusercontent.com/Sitefinity/amazon-s3-provider/master/Screenshots/03%20Move%20Lib.png)
 
 Now the binary data of items in your selected library will be persisted in Amazon's S3 storage instead of Sitefinity's database.
 
@@ -92,7 +93,7 @@ Now the binary data of items in your selected library will be persisted in Amazo
 # A Helper JavaScript Bookmarklet
 
 The following bookmarklet code may help setting up the provider in Sitefinity's backend, guiding the administrator where to navigate to, what to click, and setting the right names of the variables.
-It's been tested to work with Google Chrome v23, Firefox v17.0 (not on Internet Explorer).
+It's been tested to work with Google Chrome v23, Firefox v17.0 (may not work properly on Internet Explorer).
 
 ## How to use the code:
 The easiest way to use a bookmarklet is to create a bookmark and set its URL to contain the script.
@@ -100,51 +101,44 @@ The easiest way to use a bookmarklet is to create a bookmark and set its URL to 
 **In Firefox:**
 
 1. Create an arbitrary bookmark (no matter to which page).
-2. Right-click the created bookmark and in the context menu select Properties.
-3. In the Name field enter a title for the bookmarklet. E.g. "Create AmazonS3 Blob Storage Provider".
-4. In the Location field paste the whole code listed below.
-5. Click Save.
+2. Right-click the created bookmark and in the context menu select *Properties*.
+3. In the Name field enter a title for the bookmarklet. E.g. **Create AmazonS3 Blob Storage Provider**.
+4. In the *Location* field paste the whole code listed below.
+5. Click *Save*.
 6. To use the bookmarklet, simply click it.
 
 **In Google Chrome:**
 
 1. Create an arbitrary bookmark (no matter to which page).
-2. Right-click the created bookmark and in the context menu select Edit...
-3. In the Name field enter a title for the bookmarklet. E.g. "Create AmazonS3 Blob Storage Provider".
+2. Right-click the created bookmark and in the context menu select *Edit...*
+3. In the *Name* field enter a title for the bookmarklet. E.g. **Create AmazonS3 Blob Storage Provider**.
 4. In the URL field paste the whole code listed below.
-5. Click Save.
+5. Click *Save*.
 6. To use the bookmarklet, simply click it.
 
 Once you have the bookmarklet in place, click it anytime to get further instructions. After every step (creating the provider, navigating to the parameters, creating each parameter) you can click it again and you'll be prompted what to do next.
 
 ## What this bookmarklet can do for you when you click it:
-* Guide you where to start…
-
-![Unidentified page](http://img824.imageshack.us/img824/2397/script1y.png)
+* Guide you where to start…  
+![Unidentified page](https://raw.githubusercontent.com/Sitefinity/amazon-s3-provider/master/Screenshots/Script%2001%20get%20started.png)
  
-* Instruct you on your next step
+* Help you fill data   
+![Fill provider type](https://raw.githubusercontent.com/Sitefinity/amazon-s3-provider/master/Screenshots/Script%2002%20Prompt%20params.png)
 
-![Click Create new first!](http://img827.imageshack.us/img827/7785/script2.png)
-
-* Help you fill data
-
-![Fill provider type](http://img607.imageshack.us/img607/6452/script3y.png)
+* Instruct you on your next step   
+![Click Create new first!](https://raw.githubusercontent.com/Sitefinity/amazon-s3-provider/master/Screenshots/Script%2003%20Next%20step.png)
  
-* And tell you what to do next
-
-![Changes saved](http://img24.imageshack.us/img24/1306/script4n.png)
+* And tell you what to do next   
+![Changes saved](https://raw.githubusercontent.com/Sitefinity/amazon-s3-provider/master/Screenshots/Script%2005%20Next%20step.png)
  
-* Help you create parameters with the right names
+* Help you create parameters with the right names   
+ ![Parameter access key](https://raw.githubusercontent.com/Sitefinity/amazon-s3-provider/master/Screenshots/Script%2004%20Prompt%20for%20params.png)
 
- ![Parameter access key](http://img823.imageshack.us/img823/493/script5.png)
-
-* Guide you on
-
-![Changes saved](http://img844.imageshack.us/img844/1313/script6q.png)
+* Guide you on   
+![Changes saved](https://raw.githubusercontent.com/Sitefinity/amazon-s3-provider/master/Screenshots/Script%2006%20Friendly%20reminder.png)
  
-* Analyze when you when you're finished. And advise you on the next step
-
-![All done](http://img41.imageshack.us/img41/5192/script7.png)
+* Analyze when you when you're finished. And advise you on the next step     
+![All done](https://raw.githubusercontent.com/Sitefinity/amazon-s3-provider/master/Screenshots/Script%2007%20All%20done.png)
 
 ## The script
 Note: This code is not indented nor formatted into lines. Since it has to be copied into a bookmark, it should be contained in a single line.
