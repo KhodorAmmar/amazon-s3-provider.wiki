@@ -55,11 +55,21 @@ IBlobProperties GetBlobPropertiesForDocument(string blobPrviderName, string docu
 
 # Using the Sitefinity Amazon S3 Blob Storage Provider in your Sitefinity project
 
-**Build the assembly**:
+**Add the project to your solution and build the assembly**:
 
-1. Build the Telerik.Sitefinity.Amazon project.
+1. The **Telerik.Sitefinity.Amazon** project references 3 Telerik assemblies:   
+     •  Telerik.Sitefinity   
+     •  Telerik.Sitefinity.Model  
+     •  Telerik.OpenAccess  
+They should be added as references from files in your current Sitefinity solution's assemblies.
+Place the **amazon-s3-provider** folder (containing the **Telerik.Sitefinity.Amazon.csproj** project file) at the root of your Sitefinity website (as a sibling to the **SitefinityWebApp** project). The references will address files in your bin folder.   
+![](https://raw.githubusercontent.com/Sitefinity/amazon-s3-provider/master/Screenshots/Folder%20Structure.png)    
+If you place the folder elsewhere, you will have to resolve those references manually.  
+  
+1. Add the Telerik.Sitefinity.Amazon project to your solution and build it.    
+ 
 1. Add the built binary Telerik.Sitefinity.Amazon.dll as a reference to your SitefinityWebApp project.
-2. Make sure both Telerik.Sitefinity.Amazon.dll and AWSSDK.dll are copied to the bin folder of your Sitefinity web application.
+1. Make sure both Telerik.Sitefinity.Amazon.dll and AWSSDK.dll are copied to the bin folder of your Sitefinity web application.
 
 ## Register the provider in Sitefinity's configuration:
 
