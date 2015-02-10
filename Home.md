@@ -1,5 +1,6 @@
-Alon Rotem, Sitefinity SDK & Documentation team, 01/2013.
-
+Alon Rotem, Sitefinity SDK & Documentation team, 2013/01.   
+**[Last update: 2015/02/10]**
+ 
 # Overview
 
 Sitefinity's Amazon S3 Blob Storage Provider is an implementation of a cloud blob storage provider, which stores the binary blob data of Sitefinity's library items on Amazon's Simple Storage Service (S3). This document describes how to use the provider.
@@ -13,6 +14,10 @@ For additional information about Amazon's S3 and to obtain the Amazon S3 SDK, pl
 For debug (and other) purposes, you may also interact with your Amazon S3 with external clients, such as [CloudBerry's Amazon Explorer for Amazon S3 Free tool](http://www.cloudberrylab.com/free-amazon-s3-explorer-cloudfront-IAM.aspx).
 
 ***
+
+#Deleting items from the storage
+Note that when Sitefinity's recycle bin feature is enabled, items are first moved to it before they are deleted. Once an item is deleted from the recycle bin will get deleted from the Amazon S3 storage as well.
+For more about Sitefinity's recycle bin feature see [Recycle bin](http://docs.sitefinity.com/recycle-bin "Sitefinity documentation").
 
 # Code and Notable Features
 
