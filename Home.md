@@ -94,6 +94,9 @@ In the *Key* field enter **bucketName**, in the *Value* field enter the name of 
 6. On the tree navigate again to your newly created provider » *Parameters* and again click *Create new*.
 In the *Key* field enter **regionEndpoint**, in the *Value* field enter the region endpoint which you wish to associate with this provider.
 Click *Save changes*.
+7. On the tree navigate again to your newly created provider » *Parameters* and again click *Create new*.
+In the *Key* field enter **cloudFrontUrl**, in the *Value* field enter your CloudFront Distribution URL.
+Click *Save changes*.
 
 ###About the regionEndpoint parameter:
 As of version 2 of Amazon's S3 SDK, the **TransferUtility** (used by this project) requires the storage's region endpoint. Thus, in order to get this sample to work, you will need to know your at least one of your storage's region endpoints.
